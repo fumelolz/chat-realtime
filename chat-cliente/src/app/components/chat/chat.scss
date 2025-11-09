@@ -1,0 +1,189 @@
+/* Custom styles with Bootstrap */
+.bg-primary {
+  background-color: #0d6efd !important;
+}
+
+.navbar {
+  padding: 1rem 0;
+}
+
+.mensajes-container {
+  background-color: #e9ecef !important;
+  
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+
+    &:hover {
+      background: #555;
+    }
+  }
+}
+
+/* Panel de usuarios */
+.panel-usuarios {
+  width: 280px;
+  overflow-y: auto;
+  flex-shrink: 0;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 3px;
+
+    &:hover {
+      background: #999;
+    }
+  }
+}
+
+.panel-usuarios-overlay {
+  width: 300px;
+  z-index: 1050;
+  animation: slideInRight 0.3s ease;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.lista-usuarios {
+  .usuario-item {
+    transition: background-color 0.2s;
+    
+    &:hover {
+      background-color: #f8f9fa;
+    }
+  }
+}
+
+.status-indicator {
+  width: 12px;
+  height: 12px;
+  display: inline-block;
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px #dee2e6;
+}
+
+.mensaje-chat {
+  animation: slideIn 0.3s ease;
+  border: none !important;
+
+  &.mensaje-propio {
+    background-color: #0d6efd !important;
+    color: white !important;
+
+    .card-body {
+      color: white !important;
+    }
+
+    .mensaje-hora {
+      color: rgba(255, 255, 255, 0.8) !important;
+    }
+  }
+}
+
+.mensaje-contenido {
+  word-wrap: break-word;
+  line-height: 1.5;
+}
+
+.escribiendo-indicador {
+  .dots {
+    display: inline-flex;
+    gap: 2px;
+
+    span {
+      animation: blink 1.4s infinite;
+      
+      &:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      
+      &:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+    }
+  }
+}
+
+.btn-primary {
+  background-color: #0d6efd;
+  border: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(13, 110, 253, 0.4);
+    background-color: #0b5ed7;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.btn-outline-light {
+  transition: all 0.3s;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
+  }
+}
+
+/* Animaciones */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blink {
+  0%, 20% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .mensaje-chat {
+    max-width: 85% !important;
+  }
+  
+  .navbar-brand {
+    font-size: 0.9rem;
+  }
+}

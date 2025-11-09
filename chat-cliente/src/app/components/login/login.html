@@ -1,0 +1,32 @@
+<div class="login-container d-flex justify-content-center align-items-center min-vh-100 bg-gradient">
+  <div class="card shadow-lg border-0" style="max-width: 500px; width: 100%;">
+    <div class="card-body p-5">
+      <div class="text-center mb-4">
+        <h1 class="display-7 fw-bold text-primary mb-2">Chat en Tiempo Real</h1>
+        <p class="text-muted">Ingresa tu nombre para comenzar</p>
+      </div>
+      
+      <form (ngSubmit)="ingresar()" class="mb-4">
+        <div class="mb-3">
+          <input
+            type="text"
+            [(ngModel)]="nombreUsuario"
+            name="nombreUsuario"
+            id="nombreUsuario"
+            placeholder="Tu nombre..."
+            class="form-control form-control-lg"
+            maxlength="20"
+            required
+            autofocus
+          />
+        </div>
+        <button 
+          type="submit" 
+          class="btn btn-primary btn-lg w-100" 
+          [disabled]="!nombreUsuario.trim()">
+          Ingresar al Chat
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

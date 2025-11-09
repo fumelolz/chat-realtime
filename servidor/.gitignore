@@ -1,0 +1,4 @@
+node_modules/
+historial.json
+*.log
+.env

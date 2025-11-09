@@ -1,0 +1,29 @@
+# Node modules
+node_modules/
+npm-debug.log*
+
+# Historial del chat
+servidor/historial.json
+
+# Angular
+cliente/chat-cliente/dist/
+cliente/chat-cliente/.angular/
+cliente/chat-cliente/tmp/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local

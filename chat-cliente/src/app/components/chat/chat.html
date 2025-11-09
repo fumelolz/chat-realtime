@@ -1,0 +1,147 @@
+<div class="chat-container d-flex flex-column vh-100">
+  <!-- Header -->
+  <nav class="navbar navbar-dark bg-primary shadow-sm">
+    <div class="container-fluid">
+      <div class="navbar-brand d-flex flex-column align-items-start">
+        <h5 class="mb-1">Chat en Tiempo Real</h5>
+      </div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-outline-light d-lg-none" (click)="togglePanelUsuarios()">
+          Usuarios
+        </button>
+        <button class="btn btn-outline-light" (click)="salir()">
+          Salir
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main content area -->
+  <div class="d-flex flex-grow-1 overflow-hidden position-relative">
+    <!-- Mensajes -->
+    <div class="mensajes-container flex-grow-1 overflow-auto p-3 bg-light" #mensajesContainer>
+      <div class="container">
+        <div class="mensaje-item mb-3" *ngFor="let item of mensajes">
+          <!-- Mensaje de chat -->
+          <div *ngIf="isMensaje(item)" 
+               class="d-flex"
+               [class.justify-content-end]="item.usuario === usuario.nombre">
+            <div class="mensaje-chat card shadow-sm"
+                 [class.mensaje-propio]="item.usuario === usuario.nombre"
+                 style="max-width: 70%;">
+              <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <strong class="mensaje-usuario" 
+                          [style.color]="item.usuario === usuario.nombre ? 'white' : item.color">
+                    {{ item.usuario }}
+                  </strong>
+                  <small class="mensaje-hora text-muted ms-2">
+                    {{ formatearHora(item.timestamp) }}
+                  </small>
+                </div>
+                <div class="mensaje-contenido">
+                  {{ item.mensaje }}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notificación -->
+          <div *ngIf="isNotificacion(item)" class="text-center">
+            <div class="alert py-2 px-3 d-inline-block"
+                 [class.alert-success]="item.tipo === 'conexion'"
+                 [class.alert-danger]="item.tipo === 'desconexion'"
+                 [class.alert-secondary]="item.tipo !== 'conexion' && item.tipo !== 'desconexion'"
+                 role="alert">
+              <small>
+                <span [style.color]="item.color" class="fw-bold">{{ item.mensaje }}</span>
+                <span class="text-muted ms-2">{{ formatearHora(item.timestamp) }}</span>
+              </small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Indicador de escribiendo -->
+        <div class="escribiendo-indicador alert alert-light d-inline-block" 
+             *ngIf="usuarioEscribiendo">
+          <small>
+            <em>{{ usuarioEscribiendo }} está escribiendo</em>
+            <span class="dots ms-1">
+              <span>.</span><span>.</span><span>.</span>
+            </span>
+          </small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel lateral de usuarios -->
+    <div class="panel-usuarios bg-white border-start shadow-sm d-none d-lg-block"
+         [class.panel-usuarios-mobile]="mostrarPanelUsuarios">
+      <div class="p-3 border-bottom bg-light">
+        <h6 class="mb-0 fw-bold">Usuarios Conectados</h6>
+        <small class="text-muted">{{ usuariosConectados }} en línea</small>
+      </div>
+      <div class="lista-usuarios p-3">
+        <div class="usuario-item d-flex align-items-center gap-2 p-2 mb-2 rounded" 
+             *ngFor="let user of listaUsuarios">
+          <span class="status-indicator rounded-circle" 
+                [style.background-color]="user.color"></span>
+          <div class="flex-grow-1">
+            <div class="fw-semibold">{{ user.nombre }}</div>
+            <small class="text-muted" *ngIf="user.id === usuario.id">(Tú)</small>
+          </div>
+        </div>
+        <div class="text-center text-muted py-3" *ngIf="listaUsuarios.length === 0">
+          <small>No hay usuarios conectados</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel lateral móvil (overlay) -->
+    <div class="panel-usuarios-overlay position-fixed top-0 end-0 h-100 bg-white shadow-lg d-lg-none"
+         *ngIf="mostrarPanelUsuarios"
+         [@slideIn]>
+      <div class="d-flex justify-content-between align-items-center p-3 border-bottom bg-light">
+        <div>
+          <h6 class="mb-0 fw-bold">Usuarios Conectados</h6>
+          <small class="text-muted">{{ usuariosConectados }} en línea</small>
+        </div>
+        <button class="btn-close" (click)="togglePanelUsuarios()"></button>
+      </div>
+      <div class="lista-usuarios p-3" style="overflow-y: auto; height: calc(100% - 70px);">
+        <div class="usuario-item d-flex align-items-center gap-2 p-2 mb-2 rounded" 
+             *ngFor="let user of listaUsuarios">
+          <span class="status-indicator rounded-circle" 
+                [style.background-color]="user.color"></span>
+          <div class="flex-grow-1">
+            <div class="fw-semibold">{{ user.nombre }}</div>
+            <small class="text-muted" *ngIf="user.id === usuario.id">(Tú)</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input de mensaje -->
+  <div class="mensaje-input-container bg-white border-top shadow-sm p-3">
+    <div class="container">
+      <form (ngSubmit)="enviarMensaje()" class="d-flex gap-2">
+        <input
+          type="text"
+          [(ngModel)]="mensajeTexto"
+          (input)="onInputChange()"
+          name="mensajeTexto"
+          placeholder="Escribe tu mensaje..."
+          class="form-control form-control-lg"
+          maxlength="500"
+          autofocus
+        />
+        <button type="submit" 
+                class="btn btn-primary btn-lg px-4" 
+                [disabled]="!mensajeTexto.trim()">
+          Enviar
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

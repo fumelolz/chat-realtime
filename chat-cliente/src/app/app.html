@@ -1,0 +1,4 @@
+<div class="app-container">
+  <app-login *ngIf="!conectado" (onLogin)="onLogin($event)"></app-login>
+  <app-chat *ngIf="conectado && usuario" [usuario]="usuario"></app-chat>
+</div>
